@@ -1,0 +1,458 @@
+:root {
+  color-scheme: light;
+
+  /* Surfaces: a warm desk, white cards on it */
+  --desk: #EDECE6;
+  --desk-hi: #F6F5F0;
+  --desk-lo: #E2E1DA;
+  --paper: #FFFFFF;
+  --paper-2: #F7F6F1;
+
+  /* Text. --muted is 5.8:1 on paper and 4.9:1 on the desk */
+  --ink: #111111;
+  --body: #3D3D3B;
+  --muted: #67665F;
+  --rule: #D6D5CE;
+  --rule-strong: #B4B3AB;
+
+  /* One highlighter colour per section. All of them carry black text above 11:1. */
+  --tab-work: #FFE500;
+  --tab-more: #8EF0B4;
+  --tab-about: #FFB3D9;
+  --tab-journey: #9FD8FF;
+  --tab-contact: #FFC58A;
+  --hl-rgb: 255, 229, 0;
+
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.06), 0 16px 30px -18px rgba(0, 0, 0, 0.32);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.05), 0 30px 60px -28px rgba(0, 0, 0, 0.4);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.06), 0 30px 50px -24px rgba(0, 0, 0, 0.45);
+
+  /* The product mocks keep their own light product UI */
+  --mock-bg: #FFFFFF;
+  --mock-side: #F7F8FA;
+  --mock-line: #E3E7EC;
+  --mock-ink: #111827;
+  --mock-muted: #5B6472;
+  --cobalt: #2743A8;
+  --cobalt-soft: #E6EBFA;
+  --rec: #D92D20;
+  --erp: #0D579D;
+  --erp-soft: #EAF2FA;
+  --mock-mark: #FFE7A8;
+
+  /* Text on an ink background, on the highlighter colours, and the tints laid under text */
+  --on-ink: #FFFFFF;
+  --ink-hover: #2B2B2B;
+  --on-hl: #111111;
+  --hl-strong: rgba(255, 229, 0, 0.95);
+  --hl-soft: rgba(255, 229, 0, 0.82);
+  --hl-sel: rgba(255, 229, 0, 0.9);
+  --mark-mix: 100%;
+  --band-work: var(--tab-work);
+  --band-contact: var(--tab-contact);
+
+  /* The drawer */
+  --card-hi: rgba(255, 255, 255, 0.9);
+  --depth-rgb: 58, 50, 32;
+  --depth-a: 0.09;
+  --drawer-hi: #F3F2EC;
+  --drawer-lo: #DEDDD5;
+  --drawer-line: #A9A79E;
+  --handle-hi: #C4C2B9;
+  --handle-lo: #9D9B92;
+
+  --font: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(16px, 3vw, 44px);
+}
+
+/* After hours: the dark theme */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+  color-scheme: dark;
+  --desk: #191815;
+  --desk-hi: #24221E;
+  --desk-lo: #121110;
+  --paper: #25231F;
+  --paper-2: #2C2A25;
+  --ink: #F3F0E7;
+  --body: #D5D1C6;
+  --muted: #A9A498;
+  --rule: #3B3833;
+  --rule-strong: #5F5B52;
+  --on-ink: #111111;
+  --ink-hover: #FFFFFF;
+  --hl-strong: rgba(255, 229, 0, 0.3);
+  --hl-soft: rgba(255, 229, 0, 0.24);
+  --hl-sel: rgba(255, 229, 0, 0.38);
+  --mark-mix: 32%;
+  --band-work: rgba(255, 229, 0, 0.42);
+  --band-contact: rgba(255, 197, 138, 0.42);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 30px -18px rgba(0, 0, 0, 0.75);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.35), 0 30px 60px -28px rgba(0, 0, 0, 0.85);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.4), 0 30px 50px -24px rgba(0, 0, 0, 0.9);
+  --card-hi: rgba(255, 255, 255, 0.06);
+  --depth-rgb: 0, 0, 0;
+  --depth-a: 0.16;
+  --drawer-hi: #2F2D28;
+  --drawer-lo: #201E1B;
+  --drawer-line: #5F5B52;
+  --handle-hi: #5A564D;
+  --handle-lo: #3B3832;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.2 -1.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.09'/%3E%3C/svg%3E");
+  }
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --desk: #191815;
+  --desk-hi: #24221E;
+  --desk-lo: #121110;
+  --paper: #25231F;
+  --paper-2: #2C2A25;
+  --ink: #F3F0E7;
+  --body: #D5D1C6;
+  --muted: #A9A498;
+  --rule: #3B3833;
+  --rule-strong: #5F5B52;
+  --on-ink: #111111;
+  --ink-hover: #FFFFFF;
+  --hl-strong: rgba(255, 229, 0, 0.3);
+  --hl-soft: rgba(255, 229, 0, 0.24);
+  --hl-sel: rgba(255, 229, 0, 0.38);
+  --mark-mix: 32%;
+  --band-work: rgba(255, 229, 0, 0.42);
+  --band-contact: rgba(255, 197, 138, 0.42);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 30px -18px rgba(0, 0, 0, 0.75);
+  --shadow-2: 0 2px 4px rgba(0, 0, 0, 0.35), 0 30px 60px -28px rgba(0, 0, 0, 0.85);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.4), 0 30px 50px -24px rgba(0, 0, 0, 0.9);
+  --card-hi: rgba(255, 255, 255, 0.06);
+  --depth-rgb: 0, 0, 0;
+  --depth-a: 0.16;
+  --drawer-hi: #2F2D28;
+  --drawer-lo: #201E1B;
+  --drawer-line: #5F5B52;
+  --handle-hi: #5A564D;
+  --handle-lo: #3B3832;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.2 -1.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.09'/%3E%3C/svg%3E");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 24px; }
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img, svg { display: block; max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, h4, p, ol, ul, figure, blockquote, dl, dd { margin: 0; }
+
+::selection { background: var(--hl-sel); color: var(--ink); }
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+/* The focus ring snaps in from a little further out, so a keyboard user sees where focus landed */
+@media (prefers-reduced-motion: no-preference) {
+  :focus-visible { animation: focus-in 0.22s var(--ease-out); }
+  /* In-page links (contents, skip link) glide; page changes and the app's own scrolls stay instant */
+  html { scroll-behavior: smooth; }
+}
+@keyframes focus-in { from { outline-offset: 9px; outline-color: transparent; } }
+/* The main region takes focus after a page swap or the skip link, for screen readers; it is not a control */
+main:focus { outline: none; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  left: 16px; top: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease-out);
+}
+.skip:focus { transform: none; }
+
+/* The highlighter swipe used for every match and every "you are here" */
+.hl, mark {
+  background: linear-gradient(100deg,
+    rgba(var(--hl-rgb), 0) 0.6%, var(--hl-strong) 2.4%,
+    var(--hl-soft) 96.5%, rgba(var(--hl-rgb), 0) 99.4%);
+  color: var(--ink);
+  padding: 0 0.12em;
+  border-radius: 0.3em 0.5em 0.4em 0.6em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* A passage that a source chip just opened */
+.flash { animation: flash 2.4s var(--ease-out); border-radius: 6px; }
+/* Shadows only: an inset tint sits over a card's own background instead of replacing it */
+@keyframes flash {
+  from { box-shadow: 0 0 0 10px rgba(var(--hl-rgb), 0.75), inset 0 0 0 100vmax rgba(var(--hl-rgb), 0.45); }
+  to { box-shadow: 0 0 0 10px rgba(var(--hl-rgb), 0), inset 0 0 0 100vmax rgba(var(--hl-rgb), 0); }
+}
+
+.toast {
+  position: fixed;
+  left: 50%; bottom: 24px;
+  z-index: 90;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: var(--shadow-2);
+  transform: translate(-50%, 0);
+  transition: opacity 0.2s, transform 0.3s var(--ease-out);
+}
+.toast[data-on='false'] { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------------
+   Splash: on the first page load of a session, a catalogue card types the name, then src/splash.ts
+   glides that name onto the page's own name and the card fades away. index.html decides whether it
+   shows; it is display:none (inline) until then.
+   --------------------------------------------------------------------------------------------------- */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  place-items: center;
+  padding: 40px 24px 24px;
+  background-color: var(--desk);
+  transition: background-color 0.5s var(--ease-out) 0.12s;
+}
+html[data-splash] #splash { display: grid !important; }
+/* If the scripts never arrive, the splash leaves on a timer */
+html[data-splash='on'] #splash { animation: sp-out 0.4s ease-in 2.6s forwards; }
+@keyframes sp-out { to { opacity: 0; visibility: hidden; } }
+
+.sp-card {
+  position: relative;
+  width: min(400px, 100%);
+  padding: 40px clamp(28px, 7vw, 44px) 66px;
+  border-radius: 4px 16px 16px 16px;
+  background-color: var(--paper);
+  box-shadow: var(--shadow-2);
+  animation: sp-in 0.6s var(--ease-out) backwards;
+  transition: background-color 0.35s, box-shadow 0.35s;
+}
+@keyframes sp-in { from { opacity: 0; transform: translateY(30px) rotate(-1.2deg); } }
+.sp-tab {
+  position: absolute;
+  left: 0;
+  top: -30px;
+  height: 31px;
+  padding: 0 18px;
+  border-radius: 10px 10px 0 0;
+  background: var(--tab-work);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 31px;
+  color: var(--on-hl);
+}
+/* Built like the page's own name (two block lines of inline-block letters, same line height and
+   tracking), so one uniform scale lands it exactly on top of it. Separate letter boxes don't kern, so the
+   names on the page are built from letter boxes too. */
+.sp-name {
+  width: fit-content;
+  font-size: clamp(60px, 17vw, 96px);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  color: var(--ink);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+.sp-line { display: block; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.sp-name i {
+  position: relative;
+  display: inline-block;
+  font-style: normal;
+  opacity: 0;
+  animation: sp-key 1ms linear forwards;
+  animation-delay: calc(240ms + var(--i) * 62ms);
+}
+@keyframes sp-key { to { opacity: 1; } }
+/* The caret: after each letter as it is typed, then blinking after the last one */
+.sp-name i::after {
+  content: '';
+  position: absolute;
+  top: 0.1em;
+  bottom: 0.02em;
+  right: -0.03em;
+  width: 0.065em;
+  border-radius: 1px;
+  background: var(--ink);
+  opacity: 0;
+  animation: sp-caret 62ms steps(1);
+  animation-delay: calc(240ms + var(--i) * 62ms);
+}
+@keyframes sp-caret { from, to { opacity: 1; } }
+.sp-name .sp-last::after { animation: sp-blink 0.9s step-end calc(240ms + 7 * 62ms) infinite; }
+@keyframes sp-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
+.sp-role {
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 16px;
+  color: var(--body);
+  animation: sp-in-soft 0.5s var(--ease-out) 760ms backwards;
+}
+@keyframes sp-in-soft { from { opacity: 0; transform: translateY(6px); } }
+.sp-hole {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  width: 22px;
+  height: 22px;
+  margin-left: -11px;
+  border-radius: 50%;
+  background: var(--desk);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.28);
+}
+.sp-tab, .sp-role, .sp-hole { transition: opacity 0.25s, transform 0.3s var(--ease-out); }
+
+/* Hand-off: the desk and the card fade while the name flies */
+#splash.sp-leaving { background-color: transparent; pointer-events: none; }
+#splash.sp-leaving .sp-card { background-color: transparent; box-shadow: none; }
+#splash.sp-leaving .sp-tab, #splash.sp-leaving .sp-role, #splash.sp-leaving .sp-hole { opacity: 0; transform: translateY(8px); }
+#splash.sp-leaving .sp-name i::after { display: none; }
+/* Skipped: everything fades at once */
+#splash.sp-skip { opacity: 0; pointer-events: none; transition: opacity 0.22s ease-out; }
+
+/* While the splash is up, the page's own name holds still under it, so the splash name can land on it.
+   It is hidden only during the flight: under the card it is already painted, so it never delays the page's
+   first full paint. */
+html[data-splash] [data-splash-target] * { animation: none !important; }
+html[data-splash='flight'] [data-splash-target] { visibility: hidden; }
+/* Once it has landed, the name doesn't rise in again */
+[data-landed] * { animation: none !important; }
+
+/* ---------------------------------------------------------------------------------------------------
+   Entrance: what fades up as the page appears. [data-enter] marks an element whose own animation is an
+   entrance: it is held while the splash is up and restarted when it lifts (src/splash.ts). If the
+   scripts never arrive, it runs after the splash's own timer instead.
+   --------------------------------------------------------------------------------------------------- */
+.enter { animation: enter 0.8s var(--ease-out) both; animation-delay: calc(0.3s + var(--n, 0) * 0.08s); }
+@keyframes enter { from { opacity: 0; transform: translateY(16px); } }
+html[data-splash='handoff'] [data-enter], html[data-splash='flight'] [data-enter] { animation-play-state: paused; }
+html[data-splash='on'] [data-enter] { animation-delay: calc(2.7s + var(--n, 0) * 0.08s); }
+/* After the splash name has landed, the rest follows at once: the name has already arrived */
+[data-landed] ~ [data-enter] { animation-delay: calc(0.05s + var(--n, 0) * 0.08s); }
+
+/* ---------------------------------------------------------------------------------------------------
+   Page transitions (router.tsx, view transitions): the case-study title grows from where it was clicked
+   into the new page's title, while the rest of the page fades through. .vt is the named box: inline-block,
+   so a title that wraps is still one box.
+   --------------------------------------------------------------------------------------------------- */
+.vt { display: inline-block; overflow-wrap: anywhere; } /* still breaks a word too wide for its column, as the title did before */
+/* The name at the top of every page with one (home and case studies) moves between its two places */
+[data-splash-target] { view-transition-name: site-name; }
+::view-transition-group(case-title), ::view-transition-group(site-name) { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
+::view-transition-old(case-title), ::view-transition-new(case-title), ::view-transition-old(site-name), ::view-transition-new(site-name) { animation-duration: 0.6s; }
+::view-transition-old(root) { animation: vt-out 0.2s ease-in both; }
+::view-transition-new(root) { animation: vt-in 0.5s var(--ease-out) 0.06s both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(14px); } }
+
+/* Headings that rise in word by word (RevealHeading in Reveal.tsx). Each word is clipped just below its
+   descenders, with clip-path rather than overflow, so the words keep their baseline and the layout is
+   exactly that of plain text. */
+/* overflow-wrap: anywhere lets a word box narrow to the column and break, as plain text would, when one
+   word is wider than the column (320px with enlarged text spacing, WCAG 1.4.10/1.4.12). */
+.words .w { display: inline-block; overflow-wrap: anywhere; clip-path: inset(-0.6em -0.6em -0.16em -0.6em); }
+.words .w > span {
+  display: inline-block;
+  transform: translateY(120%);
+  transition: transform 0.85s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.words[data-shown] .w > span { transform: none; }
+
+/* Links whose underline draws in from the left on hover and keyboard focus. The thin underline they
+   always have (so they read as links) gives way to it. */
+.draw {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0% 2px;
+  transition: background-size 0.35s var(--ease-out);
+}
+:is(a, button):is(:hover, :focus-visible) > .draw { background-size: 100% 2px; }
+:is(a, button):has(> .draw) { transition: color 0.2s, text-decoration-color 0.2s; }
+:is(a, button):has(> .draw):is(:hover, :focus-visible) { text-decoration-color: transparent; }
+
+/* Magnetic buttons (pointerFx.ts sets translate); the doubled attribute outranks each button's own transition */
+[data-magnetic][data-magnetic] {
+  transition: transform 0.25s var(--ease-out), translate 0.4s var(--ease-out), background-color 0.2s, box-shadow 0.3s;
+}
+
+/* ---------------------------------------------------------------------------------------------------
+   Paper grain on the desk: fine light flecks from an SVG noise tile (data: URL, allowed by the CSP).
+   Light only, so text on the desk never loses contrast.
+   --------------------------------------------------------------------------------------------------- */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2.2 -1.15'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.55'/%3E%3C/svg%3E");
+}
+body { background-image: var(--grain); }
+
+/* ---------------------------------------------------------------------------------------------------
+   Print: everything that animates in is shown, and what only works on screen is left out.
+   --------------------------------------------------------------------------------------------------- */
+@media print {
+  #splash, .skip, .toast, #drawer, [data-needs-js] { display: none !important; }
+  [data-reveal], .enter, [data-enter] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+    background-size: 100% 100% !important;
+  }
+  body { background: #FFFFFF; }
+}
+
+/* Paper is white: print always uses the daytime colours, whatever theme is on screen */
+@media print {
+  :root, :root[data-theme='dark'] {
+    color-scheme: light;
+    --desk: #FFFFFF; --paper: #FFFFFF; --paper-2: #F7F6F1;
+    --ink: #111111; --body: #3D3D3B; --muted: #67665F; --rule: #D6D5CE; --rule-strong: #B4B3AB;
+    --on-ink: #FFFFFF; --hl-strong: rgba(255, 229, 0, 0.95); --hl-soft: rgba(255, 229, 0, 0.82); --mark-mix: 100%;
+    --band-work: var(--tab-work); --band-contact: var(--tab-contact);
+  }
+}

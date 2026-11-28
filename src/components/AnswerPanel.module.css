@@ -1,0 +1,62 @@
+.panel {
+  position: relative;
+  z-index: 5;
+  margin: 20px 16px 16px;
+  padding: 20px 22px 16px;
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: var(--shadow-2);
+}
+@container (min-width: 820px) {
+  .panel { position: absolute; left: 28px; bottom: 28px; width: min(420px, 44%); margin: 0; }
+}
+
+.tab {
+  position: absolute;
+  left: 18px;
+  top: -18px;
+  height: 20px;
+  padding: 0 10px;
+  border-radius: 6px 6px 0 0;
+  background: var(--tab-work);
+  color: var(--on-hl);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+}
+
+.hint { font-size: 15.5px; line-height: 1.6; color: var(--body); }
+
+.text { font-size: 16px; line-height: 1.7; }
+.mark {
+  background: linear-gradient(100deg,
+    rgba(var(--hl-rgb), 0) 0.6%, var(--hl-strong) 2.4%,
+    var(--hl-soft) 96.5%, rgba(var(--hl-rgb), 0) 99.4%) no-repeat 0 0 / 0% 100%;
+  animation: sweep 0.5s var(--ease-out) forwards;
+  animation-delay: calc(0.35s + var(--i, 0) * 0.12s);
+}
+@keyframes sweep { to { background-size: 100% 100%; } }
+
+.srcLabel { margin-top: 12px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.chips { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 8px; }
+.chip {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s var(--ease-out);
+}
+.chip:hover { border-color: var(--ink); box-shadow: var(--shadow-1); transform: translateY(-1px); }
+.chipTab { width: 16px; height: 10px; border-radius: 3px 3px 0 0; background: var(--tab); flex: none; }
+.chipText { min-width: 0; }
+.chipWhere { font-weight: 400; color: var(--muted); }
+
+.note { margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }

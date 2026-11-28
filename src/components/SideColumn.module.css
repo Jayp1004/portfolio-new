@@ -1,0 +1,101 @@
+.name {
+  /* Hugs the letters, like the case pages' name, so the two morph cleanly into each other between pages */
+  width: fit-content;
+  font-weight: 900;
+  font-size: clamp(64px, 8.4vw, 124px);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+}
+@media (min-width: 1000px) {
+  .name { font-size: clamp(64px, 7.4vw, 112px); }
+}
+@media (min-width: 1000px) and (max-height: 820px) {
+  .name { font-size: clamp(56px, 6.6vw, 96px); }
+}
+.line { display: block; overflow: hidden; padding-bottom: 0.06em; margin-bottom: -0.06em; }
+.ch {
+  display: inline-block;
+  animation: rise 0.9s var(--ease-out) both;
+  animation-delay: calc(80ms + var(--d, 0) * 45ms);
+}
+@keyframes rise { from { transform: translateY(108%); } }
+
+.intro { font-size: 17px; line-height: 1.55; color: var(--body); max-width: 34em; }
+
+/* The ask box is an index card; its label is the card's tab */
+.ask { position: relative; margin-top: 20px; }
+.askTab {
+  position: absolute;
+  left: 14px;
+  top: -25px;
+  height: 26px;
+  padding: 0 12px;
+  border-radius: 7px 7px 0 0;
+  background: var(--tab-work);
+  color: var(--on-hl);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 26px;
+}
+.askCard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 6px 16px;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: var(--shadow-1);
+  transition: box-shadow 0.2s;
+}
+.askCard:focus-within { box-shadow: 0 0 0 2px var(--ink), var(--shadow-1); }
+.askInput {
+  width: 0; /* a search field asks for ~20 characters by default; let the flex row size it instead */
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 17px;
+}
+.askInput::placeholder { color: var(--muted); }
+.askInput::-webkit-search-cancel-button { cursor: pointer; }
+.askGo {
+  height: 46px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform 0.15s var(--ease-out), background-color 0.2s;
+}
+.askGo:hover { background: var(--ink-hover); }
+.askGo:active { transform: scale(0.97); }
+
+.try { display: flex; flex-direction: column; align-items: flex-start; margin-top: -6px; }
+.tryLabel { font-size: 13.5px; color: var(--muted); }
+.tryQ {
+  min-height: 32px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--body);
+  font-size: 14.5px;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.3em;
+  transition: text-decoration-color 0.2s, color 0.2s;
+}
+.tryQ:hover { color: var(--ink); text-decoration-color: var(--ink); }
+.links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 20px; font-size: 14.5px; }
+.links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--body);
+  text-underline-offset: 0.25em;
+}
+.links a:hover { color: var(--ink); }

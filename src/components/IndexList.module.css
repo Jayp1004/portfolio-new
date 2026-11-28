@@ -1,0 +1,64 @@
+.toc { position: relative; display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
+.link {
+  position: relative;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px 0 12px;
+  border-radius: 10px;
+  color: var(--body);
+  text-decoration: none;
+  z-index: 1;
+  transition: color 0.2s, transform 0.35s var(--ease-out);
+}
+.link:hover { color: var(--ink); }
+.link[aria-current='true'] { color: var(--ink); transform: translateX(10px); }
+/* One card for the whole list, moved under the current item (IndexList.tsx sets --y and --h) */
+.card {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--h, 46px);
+  transform: translate(10px, var(--y, 0px));
+  opacity: 0;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: var(--shadow-1);
+  pointer-events: none;
+  transition: transform 0.45s var(--ease-out), height 0.45s var(--ease-out), opacity 0.2s;
+}
+.tab {
+  flex: none;
+  width: 18px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--tab);
+  transition: width 0.35s var(--ease-out);
+}
+.link[aria-current='true'] .tab { width: 30px; }
+.label { font-weight: 600; font-size: 22px; line-height: 1.1; letter-spacing: -0.035em; }
+.link[aria-current='true'] .label { font-weight: 800; }
+.meta { margin-left: auto; font-size: 13.5px; color: var(--muted); white-space: nowrap; }
+
+/* Long labels: case-study headings */
+.small { gap: 2px; }
+.small .link { min-height: 40px; gap: 12px; padding-top: 6px; padding-bottom: 6px; }
+.small .label { font-size: 16.5px; line-height: 1.25; letter-spacing: -0.02em; }
+.small .tab { width: 14px; height: 18px; border-radius: 5px; }
+.small .link[aria-current='true'] .tab { width: 24px; }
+
+/* Below 1000px the column sits on top of the page: the list becomes a row of tabs */
+@media (max-width: 999.98px) {
+  .wideOnly { display: none; }
+  .toc { flex-direction: row; flex-wrap: wrap; gap: 8px; }
+  .link { min-height: 44px; padding: 0 14px 0 10px; gap: 10px; background: var(--paper); box-shadow: var(--shadow-1); }
+  .link[aria-current='true'] { transform: none; }
+  .card { display: none; }
+  .label { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+  .link[aria-current='true'] .label { font-weight: 800; }
+  .meta { display: none; }
+  .tab { width: 14px; height: 18px; border-radius: 5px; }
+  .link[aria-current='true'] .tab { width: 22px; }
+}

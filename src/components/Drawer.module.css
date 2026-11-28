@@ -1,0 +1,183 @@
+/* The drawer scene. Wide: the stage fills the right side and the answer card overlaps it bottom left.
+   Narrow: key, stage and answer stack in that order. */
+.hero {
+  /* The query container. Container queries style descendants only, so the layout lives on .scene. */
+  container-type: inline-size;
+  border-radius: 24px;
+  overflow: hidden;
+  background: var(--grain), radial-gradient(70% 60% at 66% 30%, var(--desk-hi), var(--desk-lo) 75%);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05), inset 0 1px 0 var(--card-hi);
+  scroll-margin-top: 24px;
+}
+.scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.key {
+  margin: 0;
+  padding: 22px 24px 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 13.5px;
+  color: var(--body);
+  position: relative;
+  z-index: 3;
+}
+.key li { display: flex; align-items: center; gap: 9px; }
+.keyTab { width: 22px; height: 12px; border-radius: 4px 4px 0 0; flex: none; }
+
+.stageWrap {
+  position: relative;
+  height: calc(680px * var(--s, 1));
+  margin-top: 8px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.stage {
+  position: absolute;
+  left: 50%;
+  bottom: calc(-40px * var(--s, 1));
+  width: 560px;
+  height: 680px;
+  margin-left: -280px;
+  transform-origin: 50% 100%;
+  scale: var(--s, 1);
+  transform-style: preserve-3d;
+}
+
+/* The inside of the drawer: a soft shadow that narrows toward the back */
+.well {
+  position: absolute;
+  left: -20px;
+  right: -20px;
+  top: 20px;
+  height: 560px;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.07) 60%, rgba(0, 0, 0, 0.13));
+  clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%);
+}
+
+.slot { position: absolute; }
+
+.card {
+  position: absolute;
+  inset: 0;
+  padding: 9px 13px;
+  border: 1px solid var(--rule);
+  border-radius: 4px 4px 2px 2px;
+  background: var(--paper);
+  /* Cards further back sit deeper in the drawer's shadow (--depth is 0 at the front, 1 at the back);
+     a raised card is lifted into the light. The top edge catches the light. */
+  background-image: linear-gradient(rgba(var(--depth-rgb), calc(var(--depth, 0) * var(--depth-a))), rgba(var(--depth-rgb), calc(var(--depth, 0) * var(--depth-a))));
+  box-shadow: inset 0 1px 0 var(--card-hi), 0 -6px 14px -10px rgba(0, 0, 0, 0.28);
+  transition: box-shadow 0.3s;
+  will-change: transform;
+}
+.card[data-raised='true'] { background-image: none; }
+.card[data-raised='true'] {
+  cursor: pointer;
+  box-shadow: 0 -2px 0 rgba(0, 0, 0, 0.03), 0 -14px 30px -12px rgba(0, 0, 0, 0.4), 0 20px 40px -20px rgba(0, 0, 0, 0.4);
+}
+.card[data-hot='true'] {
+  box-shadow: 0 0 0 2px var(--ink), 0 -14px 30px -12px rgba(0, 0, 0, 0.45), 0 26px 44px -20px rgba(0, 0, 0, 0.45);
+}
+
+.tab {
+  position: absolute;
+  top: -19px;
+  min-width: 19%;
+  max-width: 34%;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px 6px 0 0;
+  background: var(--tab);
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 20px;
+  color: var(--on-hl);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card[data-raised='true'] .tab { animation: tabGlow 1.6s var(--ease-out) 0.35s both; }
+@keyframes tabGlow {
+  0% { box-shadow: 0 0 0 0 var(--tab); }
+  35% { box-shadow: 0 0 0 7px var(--tab); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+.title { font-size: 12px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--ink); }
+.card[data-raised='true'] .title { font-size: 16px; font-weight: 800; }
+/* Filed cards show only a strip, and the next card's tab sits on its right part */
+.card[data-raised='false'] .title { max-width: 47%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.titleMark {
+  background: linear-gradient(100deg, transparent 0.6%, color-mix(in srgb, var(--tab) var(--mark-mix), transparent) 2.4%, color-mix(in srgb, var(--tab) var(--mark-mix), transparent) 96.5%, transparent 99.4%) no-repeat 0 0 / 0% 100%;
+  padding: 0 0.12em;
+  border-radius: 0.3em 0.5em 0.4em 0.6em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: swipe 0.6s var(--ease-out) 0.45s forwards;
+}
+@keyframes swipe { to { background-size: 100% 100%; } }
+
+.text { margin-top: 5px; font-size: 11.5px; line-height: 1.45; color: var(--body); }
+/* Body colour, not muted: the strip sits in the shadow of the card in front (WCAG 1.4.3) */
+.where { margin-top: 6px; font-size: 10.5px; font-weight: 600; color: var(--body); }
+
+/* The drawer front with its label holder and pull */
+.front {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 522px;
+  height: 158px;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(180deg, var(--drawer-hi), var(--drawer-lo));
+  box-shadow: inset 0 1px 0 var(--card-hi), 0 -18px 30px -18px rgba(0, 0, 0, 0.35);
+  z-index: 40;
+}
+.label {
+  position: absolute;
+  left: 50%;
+  top: 22px;
+  width: 200px;
+  height: 44px;
+  margin-left: -100px;
+  border: 2px solid var(--drawer-line);
+  border-radius: 6px;
+  background: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--body);
+}
+.handle {
+  position: absolute;
+  left: 50%;
+  top: 80px;
+  width: 92px;
+  height: 14px;
+  margin-left: -46px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, var(--handle-hi), var(--handle-lo));
+  box-shadow: 0 3px 6px -2px rgba(0, 0, 0, 0.35);
+}
+
+/* Wide scene: one 760px stage, answer card over its bottom-left corner */
+@container (min-width: 820px) {
+  /* Fits a laptop window: 760 tall where there is room, down to 600 on short screens */
+  .scene { height: clamp(600px, calc(100dvh - 64px), 760px); display: block; }
+  .key { position: absolute; left: 28px; top: 28px; padding: 0; flex-direction: column; gap: 6px; }
+  .stageWrap { position: absolute; right: 0; top: 0; bottom: 0; width: 62%; height: auto; margin: 0; }
+}
+/* Short screens: the answer card needs the room. The contents list beside it shows the same colours. */
+@media (min-width: 1000px) and (max-height: 780px) {
+  .key { display: none; }
+}

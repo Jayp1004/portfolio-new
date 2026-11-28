@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- The build replaces the title and description below with each page's own set: see scripts/prerender.mjs -->
+    <title>Jay Patel | AI developer building RAG systems</title>
+    <meta name="description" content="AI developer in Vadodara, building RAG systems. My assistants answer from a company's own documents and data, and show where each answer came from." />
+    <!--app-head-->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#EDECE6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#191815" media="(prefers-color-scheme: dark)" />
+    <meta name="author" content="Jay Patel" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- The theme the visitor chose, if any, before the first paint (src/hooks/useTheme.ts). Its hash is allowed in vercel.json too. -->
+    <script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+    <!-- Decides before the first paint whether the splash shows: once per session, never with reduced motion or on a link to a section. Its hash is allowed in vercel.json (checked by scripts/prerender.mjs). -->
+    <script>try{var d=document.documentElement,s=sessionStorage;if(!location.hash&&!s.getItem("splash")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.setAttribute("data-splash","on");s.setItem("splash","1")}}catch(e){}</script>
+    <!-- Without scripts, show everything that would otherwise animate in -->
+    <noscript><style>[data-reveal] { opacity: 1 !important; transform: none !important; background-size: 100% 100% !important; } [data-needs-js] { display: none !important; }</style></noscript>
+  </head>
+  <body>
+    <!-- The splash card (styles in src/styles/global.css, hand-off in src/splash.ts). Hidden unless the script above turns it on. -->
+    <div id="splash" aria-hidden="true" style="display:none">
+      <div class="sp-card">
+        <span class="sp-tab">Portfolio</span>
+        <div class="sp-name"><span class="sp-line"><i style="--i:0">J</i><i style="--i:1">a</i><i style="--i:2">y</i></span><span class="sp-line"><i style="--i:3">P</i><i style="--i:4">a</i><i style="--i:5">t</i><i style="--i:6">e</i><i class="sp-last" style="--i:7">l</i></span></div>
+        <p class="sp-role">AI developer, Vadodara</p>
+        <span class="sp-hole"></span>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

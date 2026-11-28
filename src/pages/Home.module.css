@@ -1,0 +1,26 @@
+.page {
+  max-width: 1640px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+}
+@media (min-width: 1000px) {
+  .page { flex-wrap: nowrap; }
+}
+
+.main {
+  flex: 999 1 560px;
+  min-width: 0;
+  padding: 32px var(--gutter) 40px;
+  outline: none;
+}
+@media (min-width: 1000px) {
+  .main { padding-top: 44px; padding-left: 0; }
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(110px, 12vw, 170px);
+  margin-top: clamp(96px, 10vw, 150px);
+}

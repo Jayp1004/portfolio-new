@@ -1,0 +1,21 @@
+.side {
+  flex: 1 1 100%;
+  min-width: 0; /* never wider than the screen, whatever its contents want */
+  padding: 48px var(--gutter) 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+@media (min-width: 1000px) {
+  .side {
+    flex: 0 0 clamp(370px, 31vw, 480px);
+    position: sticky;
+    top: var(--stick, 0px);
+    align-self: flex-start;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 44px clamp(28px, 3vw, 48px) 40px var(--gutter);
+    gap: 18px;
+  }
+}

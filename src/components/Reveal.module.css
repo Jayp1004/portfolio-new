@@ -1,0 +1,46 @@
+.divider {
+  position: relative;
+  height: 26px;
+  margin-bottom: 36px;
+}
+.rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ink);
+  transform-origin: 0 50%;
+}
+.tab {
+  position: absolute;
+  bottom: 2px;
+  left: min(calc(var(--at) * 132px), calc(100% - 150px));
+  min-width: 132px;
+  height: 24px;
+  padding: 0 14px;
+  border-radius: 8px 8px 0 0;
+  background: var(--tab);
+  color: var(--on-hl);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 24px;
+  white-space: nowrap;
+}
+@media (max-width: 640px) {
+  .tab { left: min(calc(var(--at) * 44px), calc(100% - 150px)); }
+}
+
+/* Scroll reveals (useReveal sets data-shown). The curves follow the spring motion used before:
+   a soft settle for content, a small overshoot for the tab. Reduced motion: global.css makes them instant. */
+.rise {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.6s var(--ease-out), transform 0.9s var(--ease-out);
+  transition-delay: var(--delay, 0s);
+}
+.rise[data-shown] { opacity: 1; transform: none; }
+.rule { transform: scaleX(0); transition: transform 0.7s var(--ease-out); }
+.tab { opacity: 0; transform: translateY(20px); transition: opacity 0.3s ease-out 0.25s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s; }
+.divider[data-shown] .rule { transform: none; }
+.divider[data-shown] .tab { opacity: 1; transform: none; }

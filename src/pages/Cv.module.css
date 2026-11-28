@@ -1,0 +1,113 @@
+/* The CV: one sheet of paper on the desk, with a tab like the rest of the catalogue */
+.wrap { max-width: 900px; margin: 0 auto; padding: 32px var(--gutter) 80px; outline: none; }
+.tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 56px; }
+.back {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px 0 12px;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: var(--shadow-1);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s var(--ease-out), box-shadow 0.3s;
+}
+.back:hover { box-shadow: var(--shadow-lift); transform: translateX(-3px); }
+.back:active { transform: translateX(-3px) scale(0.97); box-shadow: var(--shadow-1); }
+.toolsEnd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.btn {
+  min-height: 46px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 20px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn:hover { background: var(--ink-hover); }
+.btn:active { transform: scale(0.98); }
+
+.sheet {
+  position: relative;
+  padding: clamp(26px, 5vw, 56px);
+  border-radius: 4px 16px 16px 16px;
+  background: var(--paper);
+  box-shadow: var(--shadow-2);
+  animation: cv-up 0.8s var(--ease-out) both;
+}
+@keyframes cv-up { from { transform: translateY(40px); opacity: 0; } }
+.tab {
+  position: absolute;
+  left: 0;
+  top: -30px;
+  height: 31px;
+  padding: 0 18px;
+  border-radius: 10px 10px 0 0;
+  background: var(--tab-journey);
+  color: var(--on-hl);
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 31px;
+}
+.head { padding-bottom: 24px; border-bottom: 2px solid var(--ink); }
+.name { font-weight: 900; font-size: clamp(44px, 7vw, 76px); line-height: 0.9; letter-spacing: -0.05em; }
+.role { margin-top: 12px; font-size: 18px; font-weight: 600; color: var(--body); }
+.contact { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 10px; font-size: 14.5px; }
+.contact a { min-height: 32px; display: inline-flex; align-items: center; color: var(--body); overflow-wrap: anywhere; text-underline-offset: 0.25em; }
+.contact a:hover { color: var(--ink); }
+
+.block { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 8px 28px; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+.block:last-child { border-bottom: 0; padding-bottom: 0; }
+.h2 { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; padding-top: 2px; }
+.blockBody { display: flex; flex-direction: column; gap: 18px; min-width: 0; color: var(--body); font-size: 15.5px; line-height: 1.55; }
+.blockBody p + p { margin-top: -10px; }
+.entry { display: flex; flex-direction: column; gap: 4px; }
+.entry p + p { margin-top: 2px; }
+.h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-size: 16.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+.h3 a { color: var(--ink); text-underline-offset: 0.2em; text-decoration-color: var(--rule-strong); }
+.h3 a:hover { text-decoration-color: var(--ink); }
+.where { font-size: 14.5px; font-weight: 600; color: var(--body); }
+.when { margin-left: auto; font-size: 14px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tags { font-size: 14px; color: var(--muted); }
+.skills { display: flex; flex-direction: column; gap: 6px; margin: 0; }
+.skills div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 12px; }
+.skills dt { font-weight: 700; color: var(--ink); }
+.skills dd { margin: 0; }
+
+@media (max-width: 700px) {
+  .block { grid-template-columns: 1fr; }
+  .skills div { grid-template-columns: 1fr; gap: 0; }
+  .skills div + div { margin-top: 6px; }
+  .when { margin-left: 0; width: 100%; }
+}
+
+/* Printed (and the PDF): A4, the sheet only, no desk and no buttons */
+@media print {
+  @page { size: A4; margin: 13mm 14mm; }
+  .wrap { max-width: none; padding: 0; }
+  .tools, .tab { display: none; }
+  .sheet { padding: 0; box-shadow: none; border-radius: 0; animation: none; }
+  .name { font-size: 34pt; }
+  .role { font-size: 12pt; margin-top: 6pt; }
+  .contact { font-size: 9.5pt; gap: 2pt 14pt; }
+  .contact a { min-height: 0; color: var(--ink); text-decoration: none; }
+  .head { padding-bottom: 10pt; }
+  .block { grid-template-columns: 30mm minmax(0, 1fr); gap: 4pt 14pt; padding: 9pt 0; }
+  .h2 { font-size: 10.5pt; }
+  .blockBody { gap: 7pt; font-size: 9.5pt; line-height: 1.42; }
+  .blockBody p + p { margin-top: -4pt; }
+  .h3 { font-size: 10.5pt; gap: 0 8pt; }
+  .h3 a { text-decoration: none; }
+  .where, .when, .tags { font-size: 9pt; }
+  .skills div { grid-template-columns: 40mm minmax(0, 1fr); gap: 8pt; }
+  .entry { break-inside: avoid; }
+  .h2 { break-after: avoid; }
+}
